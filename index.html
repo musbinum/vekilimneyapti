@@ -149,4 +149,17 @@ function enler(){
 function yol(){const h=location.hash.slice(1),x=h.match(/^vekil-(\d+)$/);if(x&&D[x[1]])vekil(D[x[1]]);else({harita,parti,nasil,enler,tablo:faaliyet}[h]||liste)();
  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+(h||"liste")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0)}
 addEventListener("hashchange",yol);yol();
-</script></body></html>
+</script><div id="cerezBant" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#272c38;color:#fff;padding:12px 16px;font:14px/1.4 Raleway,sans-serif;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center">
+<span style="max-width:640px">Bu sitede ziyaret istatistikleri için Google Analytics kullanılır. Kabul ederseniz çerez ve anonim kullanım verisi Google'a gönderilir. Resmî TBMM uygulaması değildir.</span>
+<button id="cerezKabul" style="background:#c4b084;color:#272c38;border:0;padding:8px 16px;font-weight:700;cursor:pointer">Kabul et</button>
+<button id="cerezRed" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 16px;cursor:pointer">Reddet</button></div>
+<script>
+(function(){var ID="G-CS6RFLWQZQ",K="ga_onay",b=document.getElementById("cerezBant");
+function oku(){try{return localStorage.getItem(K)}catch(e){return null}}
+function yaz(v){try{localStorage.setItem(K,v)}catch(e){}}
+function yukle(){if(window.__gaYuklu)return;window.__gaYuklu=1;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ID,{anonymize_ip:true})}
+var v=oku();if(v==="evet")yukle();else if(v!=="hayir"){b.hidden=false;b.style.display="flex"}
+document.getElementById("cerezKabul").onclick=function(){yaz("evet");b.hidden=true;b.style.display="none";yukle()};
+document.getElementById("cerezRed").onclick=function(){yaz("hayir");b.hidden=true;b.style.display="none"};})();
+</script>
+</body></html>
